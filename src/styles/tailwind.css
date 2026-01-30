@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@200;300&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  
+  --color-destructive: var(--color-destructive);
+  --color-destructive-foreground: var(--color-destructive-foreground);
+  
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  
+  --color-popover: var(--color-popover);
+  --color-popover-foreground: var(--color-popover-foreground);
+  
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+
+  --color-success: var(--color-success);
+  --color-success-foreground: var(--color-success-foreground);
+
+  --color-warning: var(--color-warning);
+  --color-warning-foreground: var(--color-warning-foreground);
+
+  --color-error: var(--color-error);
+  --color-error-foreground: var(--color-error-foreground);
+  
+  --color-nebula-blue: var(--color-nebula-blue);
+  --color-space-void: var(--color-space-void);
+
+  --font-sans: Inter, sans-serif;
+  --font-heading: Orbitron, sans-serif;
+  --font-mono: Rajdhani, monospace;
+}
+
+@layer base {
+  :root {
+    /* Primary Colors - Deep Space Foundation */
+    --color-primary: #0B1426; /* deep-space-blue */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    /* Secondary Colors - Cosmic Depth */
+    --color-secondary: #2D1B69; /* cosmic-purple */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    
+    /* Accent Colors - Stellar Highlights */
+    --color-accent: #00D4FF; /* stellar-cyan */
+    --color-accent-foreground: #0B1426; /* deep-space-blue */
+    
+    /* Background Colors - Infinite Canvas */
+    --color-background: #0A0F1C; /* space-void */
+    --color-foreground: #FFFFFF; /* white */
+    
+    /* Surface Colors - Floating Elements */
+    --color-card: #1A2332; /* surface-dark */
+    --color-card-foreground: #FFFFFF; /* white */
+    
+    /* Popover Colors */
+    --color-popover: #1A2332; /* surface-dark */
+    --color-popover-foreground: #FFFFFF; /* white */
+    
+    /* Muted Colors - Secondary Text */
+    --color-muted: #2D3748; /* gray-700 */
+    --color-muted-foreground: #B8C5D6; /* cosmic-gray */
+    
+    /* Border & Input */
+    --color-border: rgba(0, 212, 255, 0.2); /* stellar-cyan-20 */
+    --color-input: #1A2332; /* surface-dark */
+    --color-ring: #00D4FF; /* stellar-cyan */
+    
+    /* Status Colors */
+    --color-success: #00FF88; /* stellar-green */
+    --color-success-foreground: #0B1426; /* deep-space-blue */
+    
+    --color-warning: #FFD700; /* golden-supernova */
+    --color-warning-foreground: #0B1426; /* deep-space-blue */
+    
+    --color-error: #FF4757; /* cosmic-red */
+    --color-error-foreground: #FFFFFF; /* white */
+    
+    --color-destructive: #FF4757; /* cosmic-red */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Additional Theme Colors */
+    --color-nebula-blue: #4A90E2; /* nebula-blue */
+    --color-space-void: #1A1A1A; /* space-void-alt */
+    
+    /* Cosmic Effects */
+    --cosmic-glow: 0 4px 20px rgba(0, 212, 255, 0.15);
+    --stellar-glow: 0 0 20px rgba(0, 255, 136, 0.4), 0 0 40px rgba(0, 255, 136, 0.2);
+    --supernova-glow: 0 8px 32px rgba(255, 215, 0, 0.4);
+  }
+
+  .dark {
+    --color-background: #0A0A0A; /* darker-space */
+    --color-foreground: #FFFFFF; /* white */
+    --color-card: #151515; /* darker-surface */
+    --color-card-foreground: #FFFFFF; /* white */
+    --color-popover: #151515; /* darker-surface */
+    --color-popover-foreground: #FFFFFF; /* white */
+    --color-muted: #1F1F1F; /* darker-muted */
+    --color-muted-foreground: #A0AEC0; /* lighter-cosmic-gray */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  button, .btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+  }
+
+  .cosmic-text {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+  }
+}
+
+/* Sidebar Styles */
+.sidebar {
+  @apply fixed top-0 left-0 h-full bg-card border-r border-border z-40;
+  width: 280px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--cosmic-glow);
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.sidebar-header {
+  @apply flex items-center justify-center p-6 border-b border-border;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(45, 27, 105, 0.1) 100%);
+  min-height: 80px;
+}
+
+.sidebar-logo {
+  @apply flex items-center justify-center rounded-lg;
+  background: rgba(0, 212, 255, 0.15);
+  width: 48px;
+  height: 48px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar.collapsed .sidebar-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.sidebar-logo-text {
+  @apply ml-3 text-xl font-bold text-accent;
+  font-family: 'Orbitron', sans-serif;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar.collapsed .sidebar-logo-text {
+  @apply hidden;
+}
+
+.sidebar-nav {
+  @apply flex flex-col gap-1 p-4;
+}
+
+.sidebar-nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-lg text-muted-foreground transition-all duration-300;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-nav-item:hover::before {
+  width: 100%;
+}
+.sidebar-nav-item:hover  {
+  @apply text-accent;
+  transform: translateX(4px);
+}
+.sidebar-nav-item.active  {
+  @apply text-accent;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.sidebar-nav-item.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+.sidebar.collapsed .sidebar-nav-item {
+  @apply justify-center px-2;
+}
+
+.sidebar.collapsed .sidebar-nav-item span {
+  @apply hidden;
+}
+
+/* Header Styles */
+.header {
+  @apply fixed top-0 right-0 h-16 bg-card border-b border-border z-30;
+  left: 280px;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--cosmic-glow);
+}
+
+.header.sidebar-collapsed {
+  left: 80px;
+}
+
+.header-content {
+  @apply flex items-center justify-between h-full px-6;
+}
+
+.header-search {
+  @apply flex-1 max-w-md;
+}
+
+.header-actions {
+  @apply flex items-center gap-4;
+}
+.header-action-btn  {
+  @apply relative p-2 rounded-lg text-muted-foreground hover:text-accent transition-all duration-300;
+}
+
+.header-action-btn:hover {
+  box-shadow: var(--stellar-glow);
+}
+
+.header-badge {
+  @apply absolute -top-1 -right-1 w-5 h-5 bg-error text-white text-xs rounded-full flex items-center justify-center;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+.header-user  {
+  @apply flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer transition-all duration-300;
+}
+
+.header-user:hover {
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.header-user-avatar {
+  @apply w-10 h-10 rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-white font-bold;
+  font-family: 'Orbitron', sans-serif;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.header-user-info {
+  @apply flex flex-col;
+}
+
+.header-user-name {
+  @apply text-sm font-semibold text-foreground;
+  font-family: 'Inter', sans-serif;
+}
+
+.header-user-role {
+  @apply text-xs text-muted-foreground font-light;
+  font-family: 'Exo 2', sans-serif;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  @apply fixed top-4 left-4 z-50 lg:hidden p-3 rounded-lg bg-card border border-border;
+  box-shadow: var(--cosmic-glow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mobile-menu-btn:hover  {
+  @apply border-accent;
+  box-shadow: var(--stellar-glow);
+}
+
+.mobile-menu-btn.menu-open {
+  left: 260px;
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+  @apply fixed inset-0 bg-background z-30 lg:hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Main Content */
+.main-content {
+  @apply min-h-screen pt-16;
+  margin-left: 280px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-content.sidebar-collapsed {
+  margin-left: 80px;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .header {
+    left: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* Cosmic Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes stellar-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4), 0 0 40px rgba(0, 255, 136, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.6), 0 0 60px rgba(0, 255, 136, 0.3);
+  }
+}
+
+.animate-stellar-glow {
+  animation: stellar-glow 2s infinite;
+}
+
+/* Glassmorphism Effects */
+.glass-card {
+  background: rgba(26, 35, 50, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--cosmic-glow);
+}
+
+/* Cosmic Particle Background */
+.cosmic-bg {
+  background: linear-gradient(135deg, #0B1426 0%, #2D1B69 50%, #0B1426 100%);
+  background-size: 200% 200%;
+  animation: cosmic-shift 8s ease infinite alternate;
+}
+
+@keyframes cosmic-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
