@@ -21,6 +21,18 @@ const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const [level, setLevel] = useState('ug'); // 'ug' | 'pg'
+  const [isBlinking, setIsBlinking] = useState(false);
+
+  const handleLevelChange = (newLevel) => {
+    if (level === newLevel) return;
+    setLevel(newLevel);
+
+    // Trigger blink effect
+    setIsBlinking(true);
+    setTimeout(() => {
+      setIsBlinking(false);
+    }, 200);
+  };
 
   const DEMO_CREDENTIALS = {
     vc: { email: 'vc@gmu.edu', password: 'VC@2026!' },
@@ -122,92 +134,95 @@ const LoginForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div>
-        {/* UG / PG mode toggle */}
-        <div className="mb-3">
-          <div className="inline-flex rounded-full bg-accent/10 p-1">
-            <button
-              type="button"
-              onClick={() => setLevel('ug')}
-              className={`px-3 py-1 text-xs md:text-sm rounded-full ${
-                level === 'ug' ? 'bg-accent text-black' : 'text-accent'
-              }`}
-            >
-              UG
-            </button>
-            <button
-              type="button"
-              onClick={() => setLevel('pg')}
-              className={`px-3 py-1 text-xs md:text-sm rounded-full ${
-                level === 'pg' ? 'bg-accent text-black' : 'text-accent'
-              }`}
-            >
-              PG
-            </button>
+    <>
+      {isBlinking && (
+        <div className="fixed inset-0 z-[9999] pointer-events-none bg-white/20 animate-pulse" />
+      )}
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div>
+          {/* UG / PG mode toggle */}
+          <div className="mb-4">
+            <div className="flex w-full rounded-full bg-accent/10 p-1">
+              <button
+                type="button"
+                onClick={() => handleLevelChange('ug')}
+                className={`flex-1 py-2 text-sm md:text-base font-medium rounded-full transition-all duration-200 ${level === 'ug' ? 'bg-accent text-black shadow-sm' : 'text-accent hover:text-accent/80'
+                  }`}
+              >
+                UG
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLevelChange('pg')}
+                className={`flex-1 py-2 text-sm md:text-base font-medium rounded-full transition-all duration-200 ${level === 'pg' ? 'bg-accent text-black shadow-sm' : 'text-accent hover:text-accent/80'
+                  }`}
+              >
+                PG
+              </button>
+            </div>
           </div>
-        </div>
 
-        <Input
-          type="email"
-          name="email"
-          label="Email Address"
-          placeholder="Enter your institutional email"
-          value={formData?.email}
-          onChange={handleChange}
-          error={errors?.email}
-          required
-          disabled={isLoading}
-        />
-      </div>
-      <div className="relative">
-        <Input
-          type={showPassword ? 'text' : 'password'}
-          name="password"
-          label="Password"
-          placeholder="Enter your password"
-          value={formData?.password}
-          onChange={handleChange}
-          error={errors?.password}
-          required
-          disabled={isLoading}
-        />
-        <button
-          type="button"
-          onClick={() => setShowPassword(!showPassword)}
-          className="absolute right-3 top-9 text-muted-foreground hover:text-accent transition-colors"
-          tabIndex={-1}
+          <Input
+            type="email"
+            name="email"
+            label="Email Address"
+            placeholder="Enter your institutional email"
+            value={formData?.email}
+            onChange={handleChange}
+            error={errors?.email}
+            required
+            disabled={isLoading}
+          />
+        </div>
+        <div className="relative">
+          <Input
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            label="Password"
+            placeholder="Enter your password"
+            value={formData?.password}
+            onChange={handleChange}
+            error={errors?.password}
+            required
+            disabled={isLoading}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-9 text-muted-foreground hover:text-accent transition-colors"
+            tabIndex={-1}
+          >
+            <Icon name={showPassword ? 'EyeOff' : 'Eye'} size={20} />
+          </button>
+        </div>
+        <div className="flex items-center justify-between">
+          <Checkbox
+            name="rememberMe"
+            label="Remember me"
+            checked={formData?.rememberMe}
+            onChange={handleChange}
+            disabled={isLoading}
+          />
+          <button
+            type="button"
+            className="text-sm text-accent hover:text-accent/80 transition-colors"
+            onClick={() => console.log('Forgot password clicked')}
+          >
+            Forgot password?
+          </button>
+        </div>
+        <Button
+          type="submit"
+          variant="default"
+          fullWidth
+          loading={isLoading}
+          iconName="LogIn"
+          iconPosition="right"
         >
-          <Icon name={showPassword ? 'EyeOff' : 'Eye'} size={20} />
-        </button>
-      </div>
-      <div className="flex items-center justify-between">
-        <Checkbox
-          name="rememberMe"
-          label="Remember me"
-          checked={formData?.rememberMe}
-          onChange={handleChange}
-          disabled={isLoading}
-        />
-        <button
-          type="button"
-          className="text-sm text-accent hover:text-accent/80 transition-colors"
-          onClick={() => console.log('Forgot password clicked')}
-        >
-          Forgot password?
-        </button>
-      </div>
-      <Button
-        type="submit"
-        variant="default"
-        fullWidth
-        loading={isLoading}
-        iconName="LogIn"
-        iconPosition="right"
-      >
-        {isLoading ? 'Authenticating...' : 'Sign In'}
-      </Button>
-    </form>
+          {isLoading ? 'Authenticating...' : 'Sign In'}
+        </Button>
+      </form>
+    </>
   );
 };
 
